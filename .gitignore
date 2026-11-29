@@ -1,4 +1,4 @@
-# Rust build output (kept in $HOME on exfat; ignore anywhere)
+# Rust build output
 /target
 target/
 

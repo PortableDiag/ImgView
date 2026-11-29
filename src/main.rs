@@ -360,6 +360,7 @@ impl ImgView {
             self.frames.clear();
             self.texture = None;
             self.status = format!("No images in {}", dir.display());
+            self.update_title(ctx);
         } else {
             self.show_index(ctx, start);
         }
@@ -388,6 +389,7 @@ impl ImgView {
             return;
         }
         self.index = index;
+        self.update_title(ctx);
         let path = self.paths[index].clone();
         let loaded = load_frames(&path);
         if loaded.is_empty() {
@@ -427,6 +429,17 @@ impl ImgView {
             anim,
             note
         );
+    }
+
+    fn update_title(&self, ctx: &egui::Context) {
+        let name = self.cur_name();
+        let app = concat!("ImgView ", env!("CARGO_PKG_VERSION"));
+        let title = if name.is_empty() {
+            app.to_owned()
+        } else {
+            format!("{name} - {app}")
+        };
+        ctx.send_viewport_cmd(egui::ViewportCommand::Title(title));
     }
 
     /// The bare filename of the currently shown image (empty if none).
@@ -1173,7 +1186,7 @@ fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1100.0, 800.0])
-            .with_title("ImgView")
+            .with_title(concat!("ImgView ", env!("CARGO_PKG_VERSION")))
             .with_icon(app_icon()),
         ..Default::default()
     };

@@ -17,25 +17,30 @@ usual GL/X11/Wayland libraries present) and run it. No runtime, no interpreter.
 ## Build & run
 
 ```bash
-./run.sh                 # dev run (opens a folder chooser if no arg)
+./run.sh                 # run (empty viewer if no arg)
 ./run.sh ~/Pictures      # open a folder
 ./run.sh photo.jpg       # open a file (loads its whole folder)
 
 ./build.sh               # -> ./imgview   (optimized single binary)
 
-cargo test               # unit tests (needs CARGO_TARGET_DIR set as below)
+cargo test               # unit tests (source "$HOME/.cargo/env" first)
 ```
 
-> Build output is kept in `$HOME/.cache/imgview-rs-target` on purpose:
-> `/media/veracrypt1` is exfat, which lacks the symlinks/exec bits cargo wants.
+Build output defaults to the project's `target/` directory. `/media/veracrypt1`
+has been ext4 since 2026-11-18; the old OS-disk target directory is no longer
+needed. The scripts still honour an explicit `CARGO_TARGET_DIR` override.
 
 ## Install as a system image viewer ("Open With" everywhere)
 
 ```bash
-./install.sh             # app menu + "Open With" for images (builds if needed)
+./install.sh             # build + install app menu and "Open With" for images
 ./install.sh --default   # also make it the default image viewer
 ./install.sh --uninstall
 ```
+
+The installer atomically replaces `~/.local/bin/imgview`, so the installed app
+can run even when the project drive is unmounted. The titlebar shows
+`filename - ImgView version` (or `ImgView version` when no file is selected).
 
 ## Controls
 

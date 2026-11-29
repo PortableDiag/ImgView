@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Dev run. Keeps the build output in $HOME because /media/veracrypt1 is exfat
-# (no symlinks / exec bits), which cargo's target/ dir needs.
+# Run the optimized build; keep build output on the project drive by default.
 set -euo pipefail
 . "$HOME/.cargo/env"
-export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$HOME/.cache/imgview-rs-target}"
-cd "$(dirname "${BASH_SOURCE[0]}")"
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$DIR/target}"
+cd "$DIR"
 exec cargo run --release -- "$@"

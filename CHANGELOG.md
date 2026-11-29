@@ -4,6 +4,15 @@ All notable changes to ImgView. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/); versions are the app version in
 `Cargo.toml`.
 
+## [0.2.7] — 2026-11-29
+
+### Changed
+- Titlebar shows the selected filename and application version, including when
+  navigating between images; an empty viewer shows just the app and version.
+- Build scripts default to the project's `target/` on the now-ext4 drive.
+- Installer rebuilds current source and atomically installs to `~/.local/bin/imgview`,
+  keeping the launcher usable without the project drive mounted.
+
 ## [0.2.6] — 2026-11-20
 
 ### Changed

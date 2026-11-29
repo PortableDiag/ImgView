@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Register ImgView as a desktop app + image handler for the current user.
-# Builds the binary first if needed. No root required.
+# Builds the current source before installing. No root required.
 #
 #   ./install.sh            # install/refresh
 #   ./install.sh --default  # also make ImgView the DEFAULT image viewer
@@ -12,7 +12,7 @@ APPS_DIR="$HOME/.local/share/applications"
 ICON_DIR="$HOME/.local/share/icons/hicolor/256x256/apps"
 DESKTOP="$APPS_DIR/imgview.desktop"
 ICON="$ICON_DIR/imgview.png"
-BIN="$DIR/imgview"
+BIN="$HOME/.local/bin/imgview"
 
 MIMES="image/jpeg;image/png;image/gif;image/bmp;image/webp;image/tiff;image/x-portable-pixmap;image/x-icon;image/avif;"
 
@@ -23,7 +23,16 @@ if [[ "${1:-}" == "--uninstall" ]]; then
     exit 0
 fi
 
-[[ -x "$BIN" ]] || "$DIR/build.sh"
+"$DIR/build.sh"
+
+# Atomic replacement also works while the previous binary is running.
+mkdir -p "$(dirname "$BIN")"
+INSTALL_TMP="$(mktemp "$BIN.XXXXXX")"
+trap 'rm -f "$INSTALL_TMP"' EXIT
+cp "$DIR/imgview" "$INSTALL_TMP"
+chmod +x "$INSTALL_TMP"
+mv -f "$INSTALL_TMP" "$BIN"
+cmp "$DIR/imgview" "$BIN"
 
 mkdir -p "$APPS_DIR" "$ICON_DIR"
 
